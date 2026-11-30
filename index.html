@@ -21,6 +21,7 @@
   <a href="#ana-b">② 핵심산업 지도</a>
   <a href="#ana-c">③ 수요 원천</a>
   <a href="#ana-d">④ 수출의 국내기여</a>
+  <a href="#ana-e">⑤ 상품 비교</a>
 </nav>
 
 <main>
@@ -116,6 +117,29 @@
       <div id="d-split"></div>
       <div class="cards" id="d-cards"></div>
       <p class="note" id="d-read"></p>
+    </div>
+  </section>
+
+  <section id="ana-e">
+    <div class="section-heading"><h2>⑤ 상품 비교</h2><button disabled id="run-e" type="button">비교하기</button></div>
+    <p>여러 수출상품을 한 화면에서 비교합니다. 승수·영향력·감응도·수출 비중·국내 부가가치를 나란히 봐서 "어떤 상품이 한국 경제에 더 깊이 박혀 있는가"를 따집니다. 분류 수준을 바꾸면 네 투입산출표가 각각 적용됩니다.</p>
+    <label>분류 수준<select id="e-level"><option value="basic">기본부문(380)</option><option value="small">소분류(165)</option><option value="mid">중분류(83)</option><option value="large">대분류(33)</option></select></label>
+    <label>상품 추가 — 기본부문 검색<input id="e-search" placeholder="예: 반도체, 의약품, 선박"/></label>
+    <label>상품 선택<select id="e-pick"></select></label>
+    <button disabled id="e-add" type="button">비교 목록에 추가</button>
+    <button disabled id="e-clear" type="button">목록 비우기</button>
+    <ul id="e-basket"></ul>
+    <div id="e-out" hidden>
+      <p class="note" id="e-caption"></p>
+      <div class="scroll"><table><caption>상품별 지표 비교</caption><thead><tr><th>상품</th><th>분류상 부문</th><th>승수</th><th>영향력</th><th>감응도</th><th>수출%</th><th>국내부가%</th><th>수입누출%</th></tr></thead><tbody id="e-rows"></tbody></table></div>
+      <h3>영향력 × 감응도 지도</h3>
+      <div id="e-chart"></div>
+      <div class="cards" id="e-legend"></div>
+      <h3>수출 비중 (%)</h3>
+      <div id="e-exp"></div>
+      <h3>국내 부가가치 비중 (%) — 수출액 중 국내에 남는 몫</h3>
+      <div id="e-va"></div>
+      <p class="note" id="e-read"></p>
     </div>
   </section>
 </main>

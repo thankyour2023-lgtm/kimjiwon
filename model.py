@@ -209,6 +209,8 @@ def analysis(which, args_json):
         return _analysis_C(args)
     if which == 'D':
         return _analysis_D(args)
+    if which == 'COMPARE':
+        return _analysis_COMPARE(args)
     raise ValueError('알 수 없는 분석: ' + str(which))
 
 
@@ -294,3 +296,36 @@ def _analysis_D(args):
                  'production': prod, 'imports': imp, 'valueAdded': va,
                  'impCoef': float(m['imp_coef'][i]), 'vaCoef': float(m['va_coef'][i]),
                  'prodMult': float(m['prod_mult'][i])})
+
+
+def _analysis_COMPARE(args):
+    # 여러 상품(기본부문 코드)을 한 분류 수준에서 6개 지표로 비교한다.
+    level = args['level']
+    m = _need(level)
+    basics = args.get('basics', [])
+    rows = []
+    for bc in basics:
+        bc = str(bc)
+        try:
+            code = _code_at(level, bc)
+        except Exception:
+            continue
+        if code not in m['index']:
+            continue
+        i = m['index'][code]
+        fd = m['fd_row'].get(code)
+        total = sum(fd.values()) if fd else 0.0
+        export_share = (fd['9140'] / total * 100.0) if (fd and total) else 0.0
+        rows.append({
+            'basic': bc, 'code': code, 'name': m['names'][i],
+            'prod': float(m['prod_mult'][i]),
+            'infl': float(m['influence'][i]),
+            'sens': float(m['sensitivity'][i]),
+            'exportShare': float(export_share),
+            'vaCoef': float(m['va_coef'][i]) * 100.0,
+            'impCoef': float(m['imp_coef'][i]) * 100.0,
+        })
+    # 영향력·감응도 배경 분포(평균선은 1)
+    cloud = [{'infl': float(m['influence'][i]), 'sens': float(m['sensitivity'][i])}
+             for i in range(len(m['codes']))]
+    return emit({'level': level, 'levelKr': LEVEL_KR[level], 'rows': rows, 'cloud': cloud})

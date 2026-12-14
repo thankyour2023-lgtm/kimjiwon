@@ -10,7 +10,7 @@ let basicSectors = [], mappingReady = false;
 let levelsLoaded = {}, validationState = {};
 let selBasic = null;
 let compareBasket = [];
-const COMPARE_DEFAULT = ['3102', '2725', '4011', '3730', '4101', '3201'];
+const COMPARE_DEFAULT = ['3102', '2725', '4011', '4012', '3730', '4101', '3201', '3209'];
 const CPAL = ['#b91c1c', '#168179', '#b45309', '#4f46e5', '#0891b2', '#be185d', '#15803d', '#7c3aed'];
 
 function text(tag, value) { const e = document.createElement(tag); e.textContent = value; return e; }

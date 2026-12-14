@@ -3,4 +3,6 @@
 
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}.section-heading h2{margin:0}.section-heading button{margin:0;white-space:nowrap}
 
+.update-note{background:#fffbeb;border:1px solid #f0d060;border-radius:12px;padding:22px 26px;margin:0 auto 0;max-width:1120px}.update-note h2{font-size:1.15rem;margin:0 0 10px;color:#7a5900}.update-note p{margin:0 0 12px}.update-note dl{margin:0}.update-note dt{font-weight:700;margin-top:12px;color:#123b50}.update-note dd{margin:4px 0 0 0}
+
 .card span{display:block}.card span:first-child{color:#526478;font-size:.85rem;margin-bottom:2px}.card strong{color:#123b50;margin:2px 0}#b-chart{margin:12px 0}.section-heading button:disabled{opacity:.5}
